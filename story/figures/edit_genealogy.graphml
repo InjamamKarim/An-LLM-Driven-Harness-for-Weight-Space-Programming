@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d5" for="edge" attr.name="l2_norm" attr.type="double" />
+  <key id="d4" for="edge" attr.name="guardrail_passed" attr.type="boolean" />
+  <key id="d3" for="edge" attr.name="target_delta" attr.type="double" />
+  <key id="d2" for="edge" attr.name="decision" attr.type="string" />
+  <key id="d1" for="edge" attr.name="iteration" attr.type="long" />
+  <key id="d0" for="node" attr.name="role" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="c876c0c414c1f2d6">
+      <data key="d0">checkpoint</data>
+    </node>
+    <node id="ed3323e9e000fc04">
+      <data key="d0">checkpoint</data>
+    </node>
+    <node id="14c06058c31b3555">
+      <data key="d0">checkpoint</data>
+    </node>
+    <node id="5d97e7dae85ca24e">
+      <data key="d0">checkpoint</data>
+    </node>
+    <node id="d733a5f8d71f9f81">
+      <data key="d0">checkpoint</data>
+    </node>
+    <node id="b42a00c97e6c7f3a">
+      <data key="d0">checkpoint</data>
+    </node>
+    <node id="f8e21bcaa5560e72">
+      <data key="d0">checkpoint</data>
+    </node>
+    <edge source="c876c0c414c1f2d6" target="ed3323e9e000fc04">
+      <data key="d1">0</data>
+      <data key="d2">reject</data>
+      <data key="d3">-0.05833333730697632</data>
+      <data key="d4">False</data>
+      <data key="d5">5.74456262588501</data>
+    </edge>
+    <edge source="c876c0c414c1f2d6" target="14c06058c31b3555">
+      <data key="d1">1</data>
+      <data key="d2">accept</data>
+      <data key="d3">0.12499998807907103</data>
+      <data key="d4">True</data>
+      <data key="d5">4.949747562408447</data>
+    </edge>
+    <edge source="14c06058c31b3555" target="5d97e7dae85ca24e">
+      <data key="d1">2</data>
+      <data key="d2">accept</data>
+      <data key="d3">0.11166667938232422</data>
+      <data key="d4">True</data>
+      <data key="d5">4.949747562408447</data>
+    </edge>
+    <edge source="5d97e7dae85ca24e" target="d733a5f8d71f9f81">
+      <data key="d1">3</data>
+      <data key="d2">reject</data>
+      <data key="d3">0.0</data>
+      <data key="d4">False</data>
+      <data key="d5">14.142135620117188</data>
+    </edge>
+    <edge source="5d97e7dae85ca24e" target="b42a00c97e6c7f3a">
+      <data key="d1">4</data>
+      <data key="d2">request_reedit</data>
+      <data key="d3">-1.1920928910669204e-08</data>
+      <data key="d4">True</data>
+      <data key="d5">0.0707106813788414</data>
+    </edge>
+    <edge source="5d97e7dae85ca24e" target="f8e21bcaa5560e72">
+      <data key="d1">5</data>
+      <data key="d2">request_reedit</data>
+      <data key="d3">-0.0016666650772094727</data>
+      <data key="d4">True</data>
+      <data key="d5">0.0707106813788414</data>
+    </edge>
+  </graph>
+</graphml>

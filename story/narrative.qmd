@@ -1,0 +1,34 @@
+---
+title: "An LLM-Driven Harness for Weight-Space Programming"
+format:
+  html:
+    toc: true
+    code-fold: true
+jupyter: python3
+---
+
+## Reproducible Scientific Report
+
+This Quarto document renders directly from the committed artifacts produced by `make reproduce` (`experiments/pilot/artifacts/` and `story/figures/`), ensuring zero manually transcribed numbers.
+
+```{python}
+import json
+from pathlib import Path
+import plotly.io as pio
+
+summary = json.loads(Path("../experiments/pilot/artifacts/experiment_summary.json").read_text())
+print("Experiment:", summary["experiment_name"])
+print("Final Target Mean:", round(summary["final"]["localized_reasoning"]["mean"], 4))
+print("Guardrail ROC-AUC:", round(summary["guardrail_metrics"]["roc_auc"], 4))
+```
+
+```{python}
+for fig_name in [
+    "probe_trajectories.json",
+    "ablation_forest_plot.json",
+    "weight_diff_norms.json",
+    "guardrail_risk_separation.json",
+]:
+    fig = pio.from_json(Path(f"figures/{fig_name}").read_text())
+    fig.show()
+```

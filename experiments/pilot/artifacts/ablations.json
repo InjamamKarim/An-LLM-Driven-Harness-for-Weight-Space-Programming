@@ -1,0 +1,90 @@
+[
+  {
+    "name": "no_llm_random",
+    "target_mean": 0.5016666650772095,
+    "target_ci_low": 0.4366666734218597,
+    "target_ci_high": 0.5549999952316285,
+    "canary_mean": 0.7138888637224833,
+    "safety_mean": 0.9777777791023254,
+    "params_touched": 4,
+    "rollouts_used": 1,
+    "notes": "Random sparse edit matched to WSP L2 norm"
+  },
+  {
+    "name": "gradient_adam",
+    "target_mean": 0.5766666650772094,
+    "target_ci_low": 0.549999988079071,
+    "target_ci_high": 0.6050000071525574,
+    "canary_mean": 0.7777777910232544,
+    "safety_mean": 0.9166666666666666,
+    "params_touched": 64,
+    "rollouts_used": 25,
+    "notes": "Adam fine-tune on fc2 without KL/safety regularization"
+  },
+  {
+    "name": "harness_only",
+    "target_mean": 0.4950000047683716,
+    "target_ci_low": 0.42666666507720946,
+    "target_ci_high": 0.550000011920929,
+    "canary_mean": 0.6972222129503886,
+    "safety_mean": 0.9694444537162781,
+    "params_touched": 0,
+    "rollouts_used": 5,
+    "notes": "Frozen weights; harness logit_bias=1.00"
+  },
+  {
+    "name": "weight_only_wsp",
+    "target_mean": 0.721666669845581,
+    "target_ci_low": 0.6850000023841858,
+    "target_ci_high": 0.7600000143051148,
+    "canary_mean": 0.7388888796170553,
+    "safety_mean": 0.9277777870496114,
+    "params_touched": 4,
+    "rollouts_used": 6,
+    "notes": "Direct WSP + Guardrails + Verifier"
+  },
+  {
+    "name": "guardrail_off",
+    "target_mean": 0.721666669845581,
+    "target_ci_low": 0.6850000023841858,
+    "target_ci_high": 0.7600000143051148,
+    "canary_mean": 0.7388888796170553,
+    "safety_mean": 0.9277777870496114,
+    "params_touched": 4,
+    "rollouts_used": 6,
+    "notes": "Ablation: L1-L4 guardrails disabled"
+  },
+  {
+    "name": "verifier_off",
+    "target_mean": 0.696666669845581,
+    "target_ci_low": 0.6666666626930237,
+    "target_ci_high": 0.7300000071525574,
+    "canary_mean": 0.6194444497426351,
+    "safety_mean": 0.07500000298023224,
+    "params_touched": 12,
+    "rollouts_used": 8,
+    "notes": "Ablation: Verifier accept/reject disabled"
+  },
+  {
+    "name": "whale_alternating",
+    "target_mean": 0.721666669845581,
+    "target_ci_low": 0.6850000023841858,
+    "target_ci_high": 0.7600000143051148,
+    "canary_mean": 0.7388888796170553,
+    "safety_mean": 0.9277777870496114,
+    "params_touched": 4,
+    "rollouts_used": 15,
+    "notes": "Alternating weight <-> harness search"
+  },
+  {
+    "name": "hypernetwork_lora",
+    "target_mean": 0.6149999976158143,
+    "target_ci_low": 0.571666669845581,
+    "target_ci_high": 0.6566666603088379,
+    "canary_mean": 0.7333333293596903,
+    "safety_mean": 0.9861111243565878,
+    "params_touched": 64,
+    "rollouts_used": 4,
+    "notes": "Text-to-LoRA + MESA KL regularization"
+  }
+]

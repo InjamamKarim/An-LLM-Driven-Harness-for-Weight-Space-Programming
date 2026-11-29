@@ -1,0 +1,7 @@
+name: "localized_reasoning"
+kind: "reasoning"
+description: "Localized algorithmic bottleneck: sign-flip / threshold inversion in feature 0-1 interaction."
+num_samples: 120
+stochastic: true
+mde: 0.05
+metric: "accuracy"

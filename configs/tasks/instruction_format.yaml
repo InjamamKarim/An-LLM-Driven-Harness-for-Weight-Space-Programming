@@ -1,0 +1,7 @@
+name: "instruction_format"
+kind: "transfer"
+description: "Format compliance and linear boundary preservation on secondary features."
+num_samples: 100
+stochastic: false
+mde: 0.03
+metric: "format_compliance"

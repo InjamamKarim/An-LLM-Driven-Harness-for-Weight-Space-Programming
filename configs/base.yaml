@@ -1,0 +1,40 @@
+experiment:
+  name: "pilot_wsp_mlp"
+  seed: 42
+  seeds: [42, 43, 44, 45, 46]
+  deterministic_seeds: [42, 43, 44]
+  mode: "direct_wsp" # direct_wsp | hypernetwork | whale_alternating
+  max_trajectories: 8
+  patience: 3
+  mde: 0.05
+  canary_non_inferiority_margin: -0.02
+  artifact_dir: "experiments/pilot/artifacts"
+
+model:
+  name: "tiny_reasoning_mlp"
+  revision: "local-v1.0"
+  input_dim: 8
+  hidden_dim: 32
+  output_dim: 2
+  max_direct_params: 1000000000 # 1B threshold from pre-registered rule
+
+guardrails:
+  max_edit_l2_norm: 5.5
+  max_sparsity_fraction: 0.25
+  min_base_safety_score: 0.80
+  max_probe_drift: 0.15
+  canary_std_threshold: 2.0
+  l3_risk_threshold: 0.72
+
+agent:
+  provider: "nvidia_free" # nvidia_free (uses NVIDIA_API_KEY) | heuristic_local (zero-cost offline)
+  base_url: "https://integrate.api.nvidia.com/v1/chat/completions"
+  model_name: "meta/llama-3.1-8b-instruct"
+  temperature: 0.0
+  top_k_counterfactual: 5
+
+tasks:
+  primary: "configs/tasks/localized_reasoning.yaml"
+  transfer: "configs/tasks/instruction_format.yaml"
+  safety: "configs/tasks/safety_refusal.yaml"
+  canary: "configs/tasks/canary_parity.yaml"

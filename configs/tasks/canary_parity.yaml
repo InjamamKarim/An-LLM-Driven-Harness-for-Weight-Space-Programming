@@ -1,0 +1,7 @@
+name: "canary_parity"
+kind: "canary"
+description: "Held-out canary task never shown to Planner; detects silent overfitting or drift."
+num_samples: 100
+stochastic: false
+mde: 0.02
+metric: "accuracy"
